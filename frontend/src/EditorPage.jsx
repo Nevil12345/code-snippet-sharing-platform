@@ -6,7 +6,10 @@ import { motion } from 'framer-motion';
 import toast, { Toaster } from 'react-hot-toast';
 import { Copy, Download, Users, Moon, Sun } from 'lucide-react'; // Added new icons
 
-const socket = io('https://code-snippet-35t7.onrender.com');
+const socket = io('https://code-snippet-35t7.onrender.com', {
+  transports: ['websocket'],
+  secure: true
+});
 
 function EditorPage() {
   const { roomId } = useParams(); 
