@@ -62,8 +62,8 @@ function EditorPage() {
     const link = document.createElement('a');
     link.href = url;
     
-    // Map the selected language to a file extension
-    const extensions = { python: 'py', javascript: 'js', java: 'java', cpp: 'cpp', html: 'html' };
+    // Added 'plaintext: "txt"' to the mapping
+    const extensions = { python: 'py', javascript: 'js', java: 'java', cpp: 'cpp', html: 'html', plaintext: 'txt' };
     const extension = extensions[language] || 'txt';
     
     link.download = `snippet-${roomId}.${extension}`;
@@ -108,6 +108,8 @@ function EditorPage() {
             onChange={(e) => setLanguage(e.target.value)}
             style={{ padding: '8px 12px', borderRadius: '5px', backgroundColor: theme === 'vs-dark' ? '#3c3c3c' : '#eee', color: theme === 'vs-dark' ? 'white' : '#333', border: `1px solid ${theme === 'vs-dark' ? '#555' : '#ccc'}`, outline: 'none', cursor: 'pointer' }}
           >
+            {/* Added Plain Text Option Here */}
+            <option value="plaintext">Plain Text</option>
             <option value="javascript">JavaScript</option>
             <option value="python">Python</option>
             <option value="java">Java</option>
